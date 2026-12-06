@@ -1,6 +1,7 @@
-export default function robots() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-six-sand-83.vercel.app";
+import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/env";
 
+export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
