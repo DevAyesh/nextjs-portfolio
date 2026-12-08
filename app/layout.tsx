@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { site } from "@/content/site";
 import { siteUrl } from "@/lib/env";
 import "./globals.css";
 
@@ -29,40 +30,28 @@ const accentInitScript = `(function(){try{var a=localStorage.getItem("portfolio-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Ayesh Madhuranga | Software Engineer & Full Stack Developer",
-    template: "%s | Ayesh Madhuranga",
+    default: `${site.name} | ${site.title}`,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "Portfolio of Ayesh Madhuranga, a Software Engineer and Full Stack Developer specializing in Next.js, React, Node.js, Python, and AWS Cloud.",
-  keywords: [
-    "Ayesh Madhuranga",
-    "Software Engineer",
-    "Full Stack Developer",
-    "Next.js Developer",
-    "React Developer",
-    "Node.js Developer",
-    "Python Developer",
-    "AWS Cloud",
-    "DevAyesh",
-  ],
-  authors: [{ name: "Ayesh Madhuranga", url: siteUrl }],
-  creator: "Ayesh Madhuranga",
-  publisher: "Ayesh Madhuranga",
+  description: site.seoDescription,
+  keywords: site.keywords,
+  authors: [{ name: site.name, url: siteUrl }],
+  creator: site.name,
+  publisher: site.name,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Ayesh Madhuranga | Software Engineer & Full Stack Developer",
-    description:
-      "Portfolio of Ayesh Madhuranga, a Software Engineer and Full Stack Developer specializing in Next.js, React, Node.js, Python, and AWS Cloud.",
+    title: `${site.name} | ${site.title}`,
+    description: site.seoDescription,
     url: siteUrl,
-    siteName: "Ayesh Madhuranga",
+    siteName: site.name,
     images: [
       {
         url: "/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Ayesh Madhuranga — Software Engineer Portfolio",
+        alt: `${site.name} - ${site.title}`,
       },
     ],
     locale: "en_US",
@@ -70,9 +59,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ayesh Madhuranga | Software Engineer & Full Stack Developer",
-    description:
-      "Software Engineer & Full Stack Developer specializing in Next.js, React, Node.js, Python, and AWS Cloud.",
+    title: `${site.name} | ${site.title}`,
+    description: site.seoDescription,
     images: ["/images/og-image.png"],
   },
   robots: {
