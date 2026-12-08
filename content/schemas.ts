@@ -122,6 +122,8 @@ export const navLinkSchema = z.object({
   sectionId: noTodoText(1, 40),
 });
 
+export type NavLink = z.infer<typeof navLinkSchema>;
+
 export const socialLinkSchema = z.object({
   id: noTodoText(1, 30),
   label: noTodoText(1, 40),

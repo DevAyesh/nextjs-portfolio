@@ -65,6 +65,10 @@
   --accent-text: oklch(0.46 0.14 58);
   --accent-soft: oklch(0.78 0.15 74 / 0.16);
   --ring: oklch(0.52 0.145 62);
+  --swatch-amber: oklch(0.52 0.145 62);
+  --swatch-violet: oklch(0.50 0.20 290);
+  --swatch-emerald: oklch(0.49 0.145 162);
+  --swatch-sky: oklch(0.50 0.155 238);
 
   /* Subtle 1px inner border highlight + restrained shadow */
   --shadow-card-value: inset 0 1px 0 oklch(1 0 0 / 0.8), 0 1px 2px oklch(0.17 0.012 270 / 0.04);
@@ -157,6 +161,10 @@
   --accent-text: oklch(0.84 0.145 75);
   --accent-soft: oklch(0.82 0.15 75 / 0.14);
   --ring: oklch(0.82 0.15 75);
+  --swatch-amber: oklch(0.82 0.15 75);
+  --swatch-violet: oklch(0.74 0.17 295);
+  --swatch-emerald: oklch(0.78 0.155 162);
+  --swatch-sky: oklch(0.79 0.135 230);
 
   /* 1px inner border highlight instead of heavy drop shadows */
   --shadow-card-value: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 1px 0 oklch(0 0 0 / 0.25);
@@ -257,6 +265,10 @@
     background-color: var(--accent-soft);
     color: var(--foreground);
   }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
 }
 
 /* Hover brand color activation for monochrome tech icons */
@@ -265,9 +277,55 @@
   color: var(--brand-color, var(--foreground));
 }
 
+/* Static architectural hero grid & radial ambient accent glow (zero continuous loops) */
+.hero-backdrop-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, oklch(0 0 0 / 0.85), transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, oklch(0 0 0 / 0.85), transparent 85%);
+}
+
+.hero-backdrop-glow {
+  background: radial-gradient(
+    ellipse 55% 45% at 65% 22%,
+    var(--accent-soft),
+    transparent 72%
+  );
+}
+
+/* Cursor-following card highlight via CSS variables */
+.spotlight-surface {
+  position: relative;
+}
+
+.spotlight-surface::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, -9999px) var(--spot-y, -9999px),
+    var(--accent-soft),
+    transparent 68%
+  );
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .spotlight-surface::before {
+    display: none;
   }
 }
 

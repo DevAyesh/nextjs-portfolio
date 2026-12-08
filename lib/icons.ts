@@ -44,7 +44,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import { FaJava, FaLinkedin } from "react-icons/fa6";
+import { FaJava, FaLinkedin, FaMedium } from "react-icons/fa6";
 import {
   SiAmazonwebservices,
   SiAndroid,
@@ -62,7 +62,6 @@ import {
   SiJavascript,
   SiJupyter,
   SiKubernetes,
-  SiMedium,
   SiMongodb,
   SiMysql,
   SiNextdotjs,
@@ -209,9 +208,13 @@ export const ICONS = {
 
   // Socials
   linkedin: brand(FaLinkedin, "LinkedIn", "var(--brand-linkedin)"),
-  medium: brand(SiMedium, "Medium", "var(--brand-medium)"),
+  medium: brand(FaMedium, "Medium", "var(--brand-medium)"),
 } as const satisfies Record<string, IconEntry>;
 
 export type IconKey = keyof typeof ICONS;
 
 export const ICON_KEYS = Object.keys(ICONS) as [IconKey, ...IconKey[]];
+
+export function getIconLabel(key: IconKey): string {
+  return ICONS[key].label;
+}

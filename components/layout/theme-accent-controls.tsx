@@ -27,12 +27,72 @@ const THEME_OPTIONS = [
   { id: "system", label: "System", icon: "monitor" as const },
 ] as const;
 
-const ACCENT_META: Record<Accent, { label: string }> = {
-  amber: { label: "Amber" },
-  violet: { label: "Violet" },
-  emerald: { label: "Emerald" },
-  sky: { label: "Sky" },
+const ACCENT_META: Record<Accent, { label: string; swatchVar: string }> = {
+  amber: { label: "Amber", swatchVar: "var(--swatch-amber)" },
+  violet: { label: "Violet", swatchVar: "var(--swatch-violet)" },
+  emerald: { label: "Emerald", swatchVar: "var(--swatch-emerald)" },
+  sky: { label: "Sky", swatchVar: "var(--swatch-sky)" },
 };
+
+export function HeaderThemeAccentControls() {
+  const hydrated = useIsHydrated();
+  const { resolvedTheme, setTheme } = useTheme();
+  const { accent, setAccent } = useAccent();
+
+  const isDark = hydrated ? resolvedTheme !== "light" : true;
+  const activeAccent = hydrated ? accent : "amber";
+
+  return (
+    <div className="flex items-center gap-2">
+      <div
+        role="group"
+        aria-label="Accent color preset"
+        className="inline-flex items-center gap-1 rounded-sm border border-border bg-surface-elevated p-1"
+      >
+        {ACCENTS.map((item) => {
+          const isActive = activeAccent === item;
+          const meta = ACCENT_META[item];
+          return (
+            <button
+              key={item}
+              type="button"
+              data-accent-option={item}
+              aria-label={`Use ${meta.label} accent`}
+              aria-pressed={isActive}
+              onClick={() => setAccent(item)}
+              className={cn(
+                "inline-flex size-6 cursor-pointer items-center justify-center rounded-sm transition-colors",
+                isActive
+                  ? "bg-surface-hover ring-1 ring-border-strong"
+                  : "hover:bg-surface-hover"
+              )}
+            >
+              <span
+                aria-hidden="true"
+                style={{ backgroundColor: meta.swatchVar }}
+                className={cn(
+                  "block size-3 rounded-full transition-transform",
+                  isActive ? "scale-110" : "opacity-80"
+                )}
+              />
+            </button>
+          );
+        })}
+      </div>
+
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+        onClick={() => setTheme(isDark ? "light" : "dark")}
+        className="size-8 border-border bg-surface-elevated"
+      >
+        <Icon name={isDark ? "sun" : "moon"} size={15} />
+      </Button>
+    </div>
+  );
+}
 
 export function ThemeAccentControls() {
   const hydrated = useIsHydrated();
@@ -43,11 +103,11 @@ export function ThemeAccentControls() {
   const activeAccent = hydrated ? accent : "amber";
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-col gap-3">
       <div
         role="group"
         aria-label="Color theme"
-        className="inline-flex items-center gap-1 rounded-sm border border-border bg-surface-elevated p-1 shadow-card"
+        className="inline-flex w-fit items-center gap-1 rounded-sm border border-border bg-surface-elevated p-1 shadow-card"
       >
         {THEME_OPTIONS.map((option) => {
           const isActive = activeTheme === option.id;
@@ -74,10 +134,11 @@ export function ThemeAccentControls() {
       <div
         role="group"
         aria-label="Accent color preset"
-        className="inline-flex items-center gap-1 rounded-sm border border-border bg-surface-elevated p-1 shadow-card"
+        className="inline-flex w-fit flex-wrap items-center gap-1 rounded-sm border border-border bg-surface-elevated p-1 shadow-card"
       >
         {ACCENTS.map((item) => {
           const isActive = activeAccent === item;
+          const meta = ACCENT_META[item];
           return (
             <button
               key={item}
@@ -92,7 +153,15 @@ export function ThemeAccentControls() {
                   : "text-muted-foreground hover:bg-surface-hover hover:text-foreground"
               )}
             >
-              <span>{ACCENT_META[item].label}</span>
+              <span
+                aria-hidden="true"
+                style={{ backgroundColor: meta.swatchVar }}
+                className={cn(
+                  "block size-2.5 rounded-full border border-border-strong",
+                  isActive && "ring-1 ring-accent-foreground/40"
+                )}
+              />
+              <span>{meta.label}</span>
             </button>
           );
         })}
