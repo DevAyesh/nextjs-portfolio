@@ -10,18 +10,23 @@ import { cn } from "@/lib/utils";
 
 export interface SiteHeaderProps {
   visibleSectionIds: string[];
+  labelOverrides?: Record<string, string>;
   resumeHref?: string;
   onOpenCommandPalette?: () => void;
 }
 
 export function SiteHeader({
   visibleSectionIds,
+  labelOverrides,
   resumeHref,
   onOpenCommandPalette,
 }: SiteHeaderProps) {
-  const navLinks = site.navLinks.filter((item) =>
-    visibleSectionIds.includes(item.sectionId)
-  );
+  const navLinks = site.navLinks
+    .filter((item) => visibleSectionIds.includes(item.sectionId))
+    .map((item) => ({
+      ...item,
+      label: labelOverrides?.[item.sectionId] ?? item.label,
+    }));
 
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
@@ -31,9 +36,6 @@ export function SiteHeader({
       const y = window.scrollY;
       setScrolled(y > 16);
       if (y < 120) {
-        setActiveSection("");
-      }
-      if (window.scrollY < 120) {
         setActiveSection("");
       }
     };

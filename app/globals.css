@@ -319,6 +319,50 @@
   opacity: 1;
 }
 
+/* Pure CSS marquee for Tools & DevOps (pauses on hover/focus; static grid under reduced motion) */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    oklch(0 0 0) 8%,
+    oklch(0 0 0) 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    oklch(0 0 0) 8%,
+    oklch(0 0 0) 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.75rem;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track-reverse {
+  animation-direction: reverse;
+  animation-duration: 38s;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -326,6 +370,18 @@
 
   .spotlight-surface::before {
     display: none;
+  }
+
+  .marquee-viewport {
+    display: none !important;
+  }
+
+  .marquee-static-grid {
+    display: flex !important;
+  }
+
+  .marquee-track {
+    animation: none;
   }
 }
 
