@@ -29,10 +29,10 @@ export default function Home() {
   const [status, setStatus] = useState({ loading: false, error: "", success: "" });
 
   // Refs for VariableProximity sections
-  const aboutRef = useMemo(() => ({ current: null }), []);
-  const skillsRef = useMemo(() => ({ current: null }), []);
-  const projectsRef = useMemo(() => ({ current: null }), []);
-  const contactRef = useMemo(() => ({ current: null }), []);
+  const aboutRef = useRef(null);
+  const skillsRef = useRef(null);
+  const projectsRef = useRef(null);
+  const contactRef = useRef(null);
 
   // ---- Scroll Reveal Hook (re-animates on every scroll) ----
   const observerRef = useRef(null);
@@ -179,14 +179,15 @@ export default function Home() {
       navbarCollapse.addEventListener("show.bs.collapse", handleShow);
       navbarCollapse.addEventListener("hide.bs.collapse", handleHide);
 
-      // Check initial state
-      if (navbarCollapse.classList.contains("show")) {
-        setIsMenuOpen(true);
-      }
     }
 
+    // Synchronize with Bootstrap after the DOM has settled.
+    const initialMenuCheck = requestAnimationFrame(() => {
+      if (navbarCollapse?.classList.contains("show")) handleShow();
+    });
     window.addEventListener("scroll", handleScroll);
     return () => {
+      cancelAnimationFrame(initialMenuCheck);
       window.removeEventListener("scroll", handleScroll);
       if (navbarCollapse) {
         navbarCollapse.removeEventListener("show.bs.collapse", handleShow);
@@ -482,7 +483,7 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="section-padding bg-secondary-section" ref={el => aboutRef.current = el}>
+      <section id="about" className="section-padding bg-secondary-section" ref={aboutRef}>
         <div className="container">
           <h2 className="display-5 fw-bold text-white mb-5 text-center reveal from-bottom">
             <VariableProximity
@@ -591,7 +592,7 @@ export default function Home() {
       <TechStack skillsRef={skillsRef} />
 
       {/* Projects Section */}
-      <section id="projects" className="section-padding bg-secondary-section" ref={el => projectsRef.current = el}>
+      <section id="projects" className="section-padding bg-secondary-section" ref={projectsRef}>
         <div className="container">
           <h2 className="display-5 fw-bold text-white mb-5 text-center reveal from-bottom">
             <VariableProximity
@@ -681,7 +682,7 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="contact-section" ref={el => contactRef.current = el}>
+      <section id="contact" className="contact-section" ref={contactRef}>
         <div className="container">
           <h2 className="contact-main-title reveal from-bottom">
             <VariableProximity

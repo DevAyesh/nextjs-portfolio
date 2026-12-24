@@ -13,15 +13,15 @@
     "framer-motion": "^12.23.25",
     "hamburger-react": "^2.5.2",
     "motion": "^12.23.26",
-    "next": "16.0.7",
+    "next": "16.5.3",
     "nodemailer": "^7.0.12",
     "ogl": "^1.0.11",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
     "react-icons": "^5.5.0"
   },
   "devDependencies": {
     "eslint": "^9",
-    "eslint-config-next": "16.0.7"
+    "eslint-config-next": "16.5.3"
   }
 }
