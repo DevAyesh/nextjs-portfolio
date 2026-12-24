@@ -59,7 +59,6 @@ const VariableProximity = forwardRef((props, ref) => {
   } = props;
 
   const letterRefs = useRef([]);
-  const interpolatedSettingsRef = useRef([]);
   const mousePositionRef = useMousePositionRef(containerRef);
   const lastPositionRef = useRef({ x: null, y: null });
 
@@ -109,7 +108,7 @@ const VariableProximity = forwardRef((props, ref) => {
     }
     lastPositionRef.current = { x, y };
 
-    letterRefs.current.forEach((letterRef, index) => {
+    letterRefs.current.forEach(letterRef => {
       if (!letterRef) return;
 
       const rect = letterRef.getBoundingClientRect();
@@ -136,7 +135,6 @@ const VariableProximity = forwardRef((props, ref) => {
         })
         .join(', ');
 
-      interpolatedSettingsRef.current[index] = newSettings;
       letterRef.style.fontVariationSettings = newSettings;
     });
   });
@@ -164,7 +162,7 @@ const VariableProximity = forwardRef((props, ref) => {
                 }}
                 style={{
                   display: 'inline-block',
-                  fontVariationSettings: interpolatedSettingsRef.current[currentLetterIndex]
+                  fontVariationSettings: fromFontVariationSettings
                 }}
                 aria-hidden="true"
               >
