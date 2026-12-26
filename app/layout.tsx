@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Source_Sans_3 } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/env";
 import "./globals.css";
 
-const geistSans = Geist({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  weight: ["400", "500", "600"],
+  variable: "--font-bricolage-grotesque",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const sourceSans3 = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-source-sans-3",
   display: "swap",
 });
 
@@ -78,7 +80,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${bricolageGrotesque.variable} ${sourceSans3.variable}`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <a

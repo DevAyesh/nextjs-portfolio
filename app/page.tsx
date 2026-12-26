@@ -48,7 +48,7 @@ export default function HomePage() {
       />
 
       <main id="main-content" className="flex-1">
-        <HeroSection resumeHref={resumeHref} />
+        <HeroSection resumeHref={resumeHref} leadProject={projects[0]} />
         <SelectedWorkSection
           projects={projects}
           caseStudyRoutesEnabled={false}
