@@ -27,16 +27,14 @@ function TimelineList({
           <span
             aria-hidden="true"
             className={cn(
-              "absolute top-6 -left-[31px] size-3 rounded-full border-2 border-background sm:-left-[39px]",
-              entry.current
-                ? "bg-accent ring-4 ring-accent-soft"
-                : "bg-border-strong"
+              "absolute top-6 -left-[30px] size-2.5 rounded-full border-2 border-background sm:-left-[38px]",
+              entry.current ? "bg-accent" : "bg-border-strong"
             )}
           />
 
           <SpotlightCard className="p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-medium text-accent-text">
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">
                 {entry.period}
               </span>
               {entry.current ? (
@@ -44,11 +42,11 @@ function TimelineList({
               ) : null}
             </div>
 
-            <h3 className="mt-2 text-lg font-semibold text-card-foreground">
+            <h3 className="mt-2 text-lg font-medium text-card-foreground">
               {entry.title}
             </h3>
 
-            <p className="mt-1 text-sm font-medium text-muted-foreground">
+            <p className="mt-1 text-sm text-muted-foreground">
               {entry.organization}
               {entry.location ? `, ${entry.location}` : ""}
             </p>
@@ -60,12 +58,12 @@ function TimelineList({
             ) : null}
 
             {entry.highlights && entry.highlights.length > 0 ? (
-              <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {entry.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <span
                       aria-hidden="true"
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-muted-foreground"
                     />
                     <span>{item}</span>
                   </li>
@@ -96,12 +94,13 @@ export function ExperienceSection({
       aria-labelledby="experience-heading"
       className="border-t border-border bg-surface-elevated/35"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
         <SectionHeading
           id="experience-heading"
           eyebrow={hasWork ? "Background" : "Education"}
-          titleBefore={hasWork ? "Experience and" : "Academic"}
-          titleAccent={hasWork ? "education" : "foundation"}
+          titleBefore={
+            hasWork ? "Experience and education" : "Academic foundation"
+          }
           description={
             hasWork
               ? "Engineering roles alongside formal information technology studies."
@@ -111,17 +110,17 @@ export function ExperienceSection({
 
         <div
           className={cn(
-            "mt-10 grid grid-cols-1 gap-10",
+            "mt-12 grid grid-cols-1 gap-10",
             hasWork && hasEducation ? "lg:grid-cols-2" : "max-w-3xl"
           )}
         >
           {hasWork ? (
             <div>
-              <div className="mb-5 flex items-center gap-2 text-sm font-semibold text-foreground">
+              <div className="mb-6 flex items-center gap-2 text-sm font-medium text-foreground">
                 <Icon
                   name="briefcase"
                   size={16}
-                  className="text-accent-text"
+                  className="text-muted-foreground"
                 />
                 <span>Work experience</span>
               </div>
@@ -131,11 +130,11 @@ export function ExperienceSection({
 
           {hasEducation ? (
             <div>
-              <div className="mb-5 flex items-center gap-2 text-sm font-semibold text-foreground">
+              <div className="mb-6 flex items-center gap-2 text-sm font-medium text-foreground">
                 <Icon
                   name="graduation-cap"
                   size={16}
-                  className="text-accent-text"
+                  className="text-muted-foreground"
                 />
                 <span>Academic background</span>
               </div>

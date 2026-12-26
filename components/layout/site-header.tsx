@@ -71,18 +71,18 @@ export function SiteHeader({
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-200",
+        "sticky top-0 z-40 transition-[background-color,border-color] duration-150",
         scrolled
-          ? "border-b border-border bg-background/85 backdrop-blur-md"
-          : "border-b border-transparent bg-background/40 backdrop-blur-xs"
+          ? "border-b border-border bg-background/90 backdrop-blur-md"
+          : "border-b border-transparent bg-background/80 backdrop-blur-xs"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6 sm:px-8">
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 rounded-sm text-sm font-medium text-foreground"
+          className="inline-flex items-center gap-3 rounded-md text-base font-medium text-foreground"
         >
-          <span className="inline-flex size-8 items-center justify-center rounded-sm border border-border-strong bg-surface-elevated font-mono text-xs font-semibold tracking-tight text-accent-text shadow-card">
+          <span className="inline-flex size-8 items-center justify-center rounded-sm border border-border-strong bg-surface-elevated font-mono text-xs font-medium text-foreground">
             {site.shortName}
           </span>
           <span className="hidden sm:inline">{site.name}</span>
@@ -101,10 +101,10 @@ export function SiteHeader({
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "rounded-sm px-3 py-1.5 text-sm font-medium transition-colors",
+                    "inline-flex h-8 items-center rounded-md px-3 text-sm font-normal transition-colors duration-150",
                     isActive
-                      ? "bg-accent-soft text-accent-text"
-                      : "text-muted-foreground hover:bg-surface-elevated hover:text-foreground"
+                      ? "bg-surface-elevated font-medium text-foreground"
+                      : "text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground"
                   )}
                 >
                   {link.label}
@@ -125,9 +125,9 @@ export function SiteHeader({
                 size="sm"
                 onClick={onOpenCommandPalette}
                 aria-label="Open command palette"
-                className="h-8 gap-1.5 border-border bg-surface-elevated px-2.5 font-mono text-xs text-muted-foreground"
+                className="h-8 gap-1.5 border-border bg-surface-elevated px-2 font-mono text-xs text-muted-foreground"
               >
-                <Icon name="command" size={13} />
+                <Icon name="command" size={16} />
                 <span>K</span>
               </Button>
             ) : null}
@@ -135,7 +135,7 @@ export function SiteHeader({
             {resumeHref ? (
               <Button size="sm" asChild className="h-8 px-3 text-xs">
                 <a href={resumeHref} target="_blank" rel="noopener noreferrer">
-                  <Icon name="file-text" size={14} />
+                  <Icon name="file-text" size={16} />
                   <span>Resume</span>
                 </a>
               </Button>

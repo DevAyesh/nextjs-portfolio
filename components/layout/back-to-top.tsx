@@ -39,7 +39,7 @@ export function BackToTop() {
   if (!scrolledPast || footerVisible) return null;
 
   return (
-    <div className="fixed right-5 bottom-5 z-40 sm:right-8 sm:bottom-8 print:hidden">
+    <div className="fixed right-6 bottom-6 z-40 sm:right-8 sm:bottom-8 print:hidden">
       <Button
         type="button"
         variant="secondary"
@@ -51,7 +51,7 @@ export function BackToTop() {
             behavior: prefersReduced ? "auto" : "smooth",
           })
         }
-        className="size-10 border-border-strong bg-card/90 shadow-elevated backdrop-blur-sm hover:bg-surface-hover"
+        className="size-10 border-border-strong bg-card text-muted-foreground hover:bg-surface-hover hover:text-foreground"
       >
         <Icon name="arrow-up" size={16} />
       </Button>

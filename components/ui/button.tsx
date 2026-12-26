@@ -4,14 +4,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-150 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 cursor-pointer active:scale-[0.98]",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-[color,background-color,border-color,transform] duration-150 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 cursor-pointer active:scale-[0.98]",
   {
     variants: {
       variant: {
         default:
-          "bg-accent text-accent-foreground shadow-card hover:opacity-90",
+          "bg-accent text-accent-foreground hover:opacity-90",
         secondary:
-          "bg-surface-elevated text-foreground border border-border hover:bg-surface-hover shadow-card",
+          "bg-surface-elevated text-foreground border border-border hover:border-border-strong hover:bg-surface-hover",
         outline:
           "border border-border-strong bg-transparent text-foreground hover:bg-surface-elevated",
         ghost:
@@ -21,10 +21,10 @@ const buttonVariants = cva(
           "bg-destructive text-destructive-foreground hover:opacity-90",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-8 rounded-sm px-3 text-xs",
-        lg: "h-11 rounded-md px-6 text-sm",
-        icon: "size-9 rounded-sm",
+        default: "h-9 px-4 py-2",
+        sm: "h-8 rounded-md px-3 text-xs",
+        lg: "h-11 rounded-md px-5 text-sm",
+        icon: "size-9 rounded-md",
       },
     },
     defaultVariants: {

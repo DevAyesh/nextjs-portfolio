@@ -37,7 +37,7 @@ export function MobileNavSheet({
           variant="outline"
           size="icon"
           aria-label="Open navigation menu"
-          className="size-9 border-border bg-surface-elevated md:hidden"
+          className="size-9 border-border bg-surface-elevated text-muted-foreground hover:text-foreground md:hidden"
         >
           <Icon name="menu" size={18} />
         </Button>
@@ -61,8 +61,8 @@ export function MobileNavSheet({
                   onClick={() => setOpen(false)}
                   className={
                     isActive
-                      ? "rounded-sm bg-accent-soft px-3 py-2.5 text-sm font-medium text-accent-text"
-                      : "rounded-sm px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground"
+                      ? "rounded-md bg-surface-elevated px-3 py-2 text-sm font-medium text-foreground"
+                      : "rounded-md px-3 py-2 text-sm font-normal text-muted-foreground transition-colors duration-150 hover:bg-surface-hover hover:text-foreground"
                   }
                 >
                   {link.label}
@@ -73,9 +73,7 @@ export function MobileNavSheet({
         ) : null}
 
         <div className="border-t border-border pt-4">
-          <p className="mb-3 text-xs font-medium text-muted-foreground">
-            Theme &amp; accent
-          </p>
+          <p className="mb-2 text-xs text-muted-foreground">Theme</p>
           <ThemeAccentControls />
         </div>
 
@@ -104,9 +102,9 @@ export function MobileNavSheet({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${social.label} profile`}
-                className="group inline-flex size-9 items-center justify-center rounded-sm border border-border bg-surface-elevated text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+                className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-surface-elevated text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-foreground"
               >
-                <Icon name={social.icon} size={17} />
+                <Icon name={social.icon} size={16} />
               </a>
             ))}
           </div>

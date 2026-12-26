@@ -19,28 +19,25 @@ export function SectionHeading({
   description,
   className,
 }: SectionHeadingProps) {
+  const fullTitle = [titleBefore, titleAccent, titleAfter]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <div className={cn("max-w-2xl", className)}>
       {eyebrow ? (
-        <p className="mb-2.5 font-mono text-xs text-accent-text">{eyebrow}</p>
+        <p className="mb-2 font-mono text-xs text-muted-foreground">
+          {eyebrow}
+        </p>
       ) : null}
       <h2
         id={id}
-        className="font-sans text-[clamp(1.75rem,2.4vw+1rem,2.5rem)] leading-[1.12] font-semibold tracking-tight text-foreground"
+        className="font-sans text-[clamp(1.75rem,2vw+1rem,2.25rem)] leading-[1.15] font-medium tracking-[-0.02em] text-foreground"
       >
-        {titleBefore}
-        {titleAccent ? (
-          <>
-            {" "}
-            <span className="font-serif text-[1.08em] font-normal italic text-accent-text">
-              {titleAccent}
-            </span>
-          </>
-        ) : null}
-        {titleAfter ? <> {titleAfter}</> : null}
+        {fullTitle}
       </h2>
       {description ? (
-        <p className="mt-3 max-w-[68ch] text-base leading-relaxed text-muted-foreground">
+        <p className="mt-3 max-w-[64ch] text-base leading-relaxed text-muted-foreground">
           {description}
         </p>
       ) : null}

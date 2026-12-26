@@ -1,19 +1,12 @@
-import type { Transition, Variants } from "motion/react";
+import type { Variants } from "motion/react";
 
 export const MOTION_EASE = [0.22, 1, 0.36, 1] as const;
 
 export const MOTION_DURATION = {
-  fast: 0.35,
-  normal: 0.48,
-  slow: 0.6,
+  fast: 0.18,
+  normal: 0.36,
+  slow: 0.45,
 } as const;
-
-export const MOTION_SPRING: Transition = {
-  type: "spring",
-  stiffness: 360,
-  damping: 32,
-  mass: 0.85,
-};
 
 export const VIEWPORT_ONCE = {
   once: true,
@@ -21,7 +14,7 @@ export const VIEWPORT_ONCE = {
 } as const;
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 14 },
+  hidden: { opacity: 0, y: 8 },
   visible: {
     opacity: 1,
     y: 0,
@@ -37,31 +30,19 @@ export const staggerContainer: Variants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.04,
+      staggerChildren: 0.05,
+      delayChildren: 0.02,
     },
   },
 };
 
 export const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 12 },
+  hidden: { opacity: 0, y: 8 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: MOTION_DURATION.fast,
-      ease: MOTION_EASE,
-    },
-  },
-};
-
-export const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 0.96 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: MOTION_DURATION.fast,
+      duration: MOTION_DURATION.normal,
       ease: MOTION_EASE,
     },
   },

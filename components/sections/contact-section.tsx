@@ -22,7 +22,6 @@ export function ContactSection({ formSlot }: ContactSectionProps) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Fallback: open mail client if clipboard permission is denied
       window.location.href = site.emailHref;
     }
   }, []);
@@ -33,45 +32,39 @@ export function ContactSection({ formSlot }: ContactSectionProps) {
       aria-labelledby="contact-heading"
       className="border-t border-border"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
         <SectionHeading
           id="contact-heading"
           eyebrow="Contact"
-          titleBefore="Let's start a"
-          titleAccent="conversation"
+          titleBefore={site.contact.heading}
           description={site.contact.subheading}
         />
 
-        <div
-          className={cn(
-            "mt-10 grid grid-cols-1 gap-6",
-            formSlot ? "lg:grid-cols-12" : "lg:grid-cols-12"
-          )}
-        >
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {formSlot ? (
             <div className="lg:col-span-7">{formSlot}</div>
           ) : (
             <SpotlightCard className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
               <div>
-                <span className="inline-flex size-10 items-center justify-center rounded-sm border border-border bg-accent-soft text-accent-text">
+                <span className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-surface-elevated text-muted-foreground">
                   <Icon name="mail" size={18} />
                 </span>
-                <h3 className="mt-5 text-xl font-semibold text-card-foreground">
+                <h3 className="mt-5 text-xl font-medium text-card-foreground">
                   Direct email
                 </h3>
                 <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-muted-foreground">
                   The fastest way to reach me for engineering roles, freelance
                   builds, or technical collaborations.
                 </p>
-                <p className="mt-4 font-mono text-sm font-medium break-all text-foreground">
+                <p className="mt-4 font-mono text-sm break-all text-foreground">
                   {site.email}
                 </p>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button size="lg" asChild>
                   <a href={site.emailHref}>
-                    <Icon name="send" size={15} />
+                    <Icon name="send" size={16} />
                     <span>Send an email</span>
                   </a>
                 </Button>
@@ -82,7 +75,7 @@ export function ContactSection({ formSlot }: ContactSectionProps) {
                   size="lg"
                   onClick={handleCopyEmail}
                 >
-                  <Icon name={copied ? "check" : "copy"} size={15} />
+                  <Icon name={copied ? "check" : "copy"} size={16} />
                   <span>{copied ? "Email copied" : "Copy email"}</span>
                 </Button>
 
@@ -91,12 +84,8 @@ export function ContactSection({ formSlot }: ContactSectionProps) {
                 </span>
               </div>
 
-              <div className="mt-7 flex items-center gap-2 border-t border-border pt-5 text-xs text-muted-foreground">
-                <Icon
-                  name="map-pin"
-                  size={14}
-                  className="text-accent-text"
-                />
+              <div className="mt-8 flex items-center gap-2 border-t border-border pt-5 text-xs text-muted-foreground">
+                <Icon name="map-pin" size={16} className="text-muted-foreground" />
                 <span>Based in {site.location.label}</span>
               </div>
             </SpotlightCard>
@@ -109,15 +98,13 @@ export function ContactSection({ formSlot }: ContactSectionProps) {
             )}
           >
             {formSlot ? (
-              <SpotlightCard className="p-5">
+              <SpotlightCard className="p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground">
-                      Email
-                    </p>
+                    <p className="text-xs text-muted-foreground">Email</p>
                     <a
                       href={site.emailHref}
-                      className="mt-1 block font-mono text-sm font-medium break-all text-foreground hover:text-accent-text"
+                      className="mt-1 block font-mono text-sm break-all text-foreground transition-colors duration-150 hover:text-accent-text"
                     >
                       {site.email}
                     </a>
@@ -128,7 +115,7 @@ export function ContactSection({ formSlot }: ContactSectionProps) {
                     size="sm"
                     onClick={handleCopyEmail}
                   >
-                    <Icon name={copied ? "check" : "copy"} size={14} />
+                    <Icon name={copied ? "check" : "copy"} size={16} />
                     <span>{copied ? "Copied" : "Copy"}</span>
                   </Button>
                 </div>
@@ -147,11 +134,11 @@ export function ContactSection({ formSlot }: ContactSectionProps) {
                   <SpotlightCard className="p-5">
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
-                        <span className="inline-flex size-10 items-center justify-center rounded-sm border border-border bg-surface-elevated text-muted-foreground">
+                        <span className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-surface-elevated text-muted-foreground">
                           <Icon name={social.icon} size={18} />
                         </span>
                         <div>
-                          <p className="text-sm font-semibold text-card-foreground">
+                          <p className="text-sm font-medium text-card-foreground">
                             {social.label}
                           </p>
                           <p className="font-mono text-xs text-muted-foreground">
@@ -161,8 +148,8 @@ export function ContactSection({ formSlot }: ContactSectionProps) {
                       </div>
                       <Icon
                         name="arrow-up-right"
-                        size={17}
-                        className="text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text motion-reduce:transform-none"
+                        size={16}
+                        className="text-muted-foreground transition-colors duration-150 group-hover:text-foreground"
                       />
                     </div>
                   </SpotlightCard>
@@ -171,12 +158,8 @@ export function ContactSection({ formSlot }: ContactSectionProps) {
             </div>
 
             {formSlot ? (
-              <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-elevated/60 px-5 py-3.5 text-xs text-muted-foreground">
-                <Icon
-                  name="map-pin"
-                  size={14}
-                  className="text-accent-text"
-                />
+              <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-elevated/60 px-5 py-4 text-xs text-muted-foreground">
+                <Icon name="map-pin" size={16} className="text-muted-foreground" />
                 <span>Based in {site.location.label}</span>
               </div>
             ) : null}

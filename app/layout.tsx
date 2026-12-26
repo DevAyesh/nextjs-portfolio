@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/env";
@@ -16,16 +16,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   display: "swap",
 });
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const accentInitScript = `(function(){try{var a=localStorage.getItem("portfolio-accent");if(a==="amber"||a==="violet"||a==="emerald"||a==="sky"){document.documentElement.dataset.accent=a;}else{document.documentElement.dataset.accent="amber";}}catch(e){document.documentElement.dataset.accent="amber";}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -87,13 +77,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-accent="amber"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: accentInitScript }} />
-      </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <a
           href="#main-content"

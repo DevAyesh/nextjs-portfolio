@@ -65,11 +65,11 @@ export const site: SiteContent = siteSchema.parse({
     },
   ],
   hero: {
-    greeting: "Hi, I'm Ayesh Madhuranga",
+    greeting: "Ayesh Madhuranga",
     headline: {
-      before: "Engineering",
+      before: "Software engineer building",
       accent: "reliable",
-      after: "software across web, mobile, and cloud.",
+      after: "web, mobile, and cloud systems",
     },
     subheadline:
       "Full stack developer focused on clear architecture, dependable APIs, and practical applications built with Next.js, Node.js, Python, and AWS.",
@@ -147,6 +147,6 @@ export const site: SiteContent = siteSchema.parse({
   },
   footer: {
     copyrightHolder: "Ayesh Madhuranga",
-    builtWith: "Built with Next.js, TypeScript, Tailwind CSS, and Motion.",
+    builtWith: "Built with Next.js, TypeScript, Tailwind CSS, and Motion",
   },
 });

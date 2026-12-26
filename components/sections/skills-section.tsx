@@ -5,8 +5,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { Icon } from "@/components/shared/icon";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { SpotlightCard } from "@/components/shared/spotlight-card";
-import { TechMarquee } from "@/components/shared/tech-marquee";
-import { Badge } from "@/components/ui/badge";
 import type {
   Skill,
   SkillCategoryId,
@@ -58,16 +56,16 @@ function SkillChip({ skill }: { skill: Skill }) {
       <button
         type="button"
         aria-describedby={tooltipId}
-        className="group peer inline-flex cursor-default items-center gap-2 rounded-sm border border-border bg-surface-elevated px-3 py-1.5 text-sm text-foreground transition-colors hover:border-border-strong hover:bg-surface-hover focus-visible:border-border-strong"
+        className="peer inline-flex cursor-default items-center gap-2 rounded-sm border border-border bg-surface-elevated px-3 py-1.5 text-sm text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-surface-hover focus-visible:border-border-strong"
       >
-        <Icon name={skill.icon} size={15} className="text-muted-foreground" />
+        <Icon name={skill.icon} size={16} className="text-muted-foreground" />
         <span>{skill.name}</span>
       </button>
 
       <span
         id={tooltipId}
         role="tooltip"
-        className="pointer-events-none absolute bottom-full left-0 z-30 mb-2 hidden max-w-[calc(100vw-3rem)] truncate whitespace-nowrap rounded-sm border border-border-strong bg-popover px-2.5 py-1 font-mono text-[11px] text-popover-foreground shadow-elevated peer-hover:block peer-focus-visible:block sm:left-1/2 sm:-translate-x-1/2"
+        className="pointer-events-none absolute bottom-full left-0 z-30 mb-2 hidden max-w-[calc(100vw-3rem)] truncate whitespace-nowrap rounded-sm border border-border-strong bg-popover px-3 py-1 font-mono text-xs text-popover-foreground shadow-elevated peer-hover:block peer-focus-visible:block sm:left-1/2 sm:-translate-x-1/2"
       >
         {usedInLabel}
       </span>
@@ -81,9 +79,6 @@ export function SkillsSection({ data }: SkillsSectionProps) {
   const prefersReduced = useReducedMotion();
 
   const coreSkills = data.skills.filter((skill) => skill.featured);
-  const devopsSkills = data.skills.filter(
-    (skill) => skill.category === "devops"
-  );
 
   const orderedCategories = BENTO_ORDER.map((id) =>
     data.categories.find((cat) => cat.id === id)
@@ -126,31 +121,29 @@ export function SkillsSection({ data }: SkillsSectionProps) {
       aria-labelledby="skills-heading"
       className="border-t border-border"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
         <SectionHeading
           id="skills-heading"
           eyebrow="Technical stack"
-          titleBefore="Tools I rely on to"
-          titleAccent="ship"
-          titleAfter="software"
-          description="Daily technologies across frontend interfaces, backend APIs, relational and document databases, machine learning, and cloud tooling."
+          titleBefore="Technologies and daily stack"
+          description="Core languages, frameworks, databases, and cloud tooling used across my web, mobile, and machine learning projects."
         />
 
         {/* Core strip */}
-        <div className="mt-10" aria-label="Core daily skills">
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-12" aria-label="Core daily skills">
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {coreSkills.map((skill) => (
               <li key={skill.name}>
-                <SpotlightCard className="group h-full p-4">
+                <SpotlightCard className="h-full p-4">
                   <div className="flex flex-col gap-3">
                     <span className="inline-flex size-9 items-center justify-center rounded-sm border border-border bg-surface-elevated text-muted-foreground">
-                      <Icon name={skill.icon} size={20} />
+                      <Icon name={skill.icon} size={18} />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-card-foreground">
+                      <p className="text-sm font-medium text-card-foreground">
                         {skill.name}
                       </p>
-                      <p className="mt-0.5 font-mono text-[11px] text-accent-text">
+                      <p className="mt-1 font-mono text-xs text-muted-foreground">
                         {skill.level}
                       </p>
                     </div>
@@ -166,7 +159,7 @@ export function SkillsSection({ data }: SkillsSectionProps) {
           <div
             role="tablist"
             aria-label="Filter skills by category"
-            className="inline-flex flex-wrap items-center gap-1 rounded-md border border-border bg-surface-elevated p-1 shadow-card"
+            className="inline-flex flex-wrap items-center gap-1 rounded-md border border-border bg-surface-elevated p-1"
           >
             {data.filterTabs.map((tab, index) => {
               const isActive = activeTab === tab.id;
@@ -185,7 +178,7 @@ export function SkillsSection({ data }: SkillsSectionProps) {
                   onClick={() => setActiveTab(tab.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={cn(
-                    "cursor-pointer rounded-sm px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm",
+                    "cursor-pointer rounded-sm px-3 py-1.5 text-xs font-medium transition-colors duration-150 sm:text-sm",
                     isActive
                       ? "bg-accent text-accent-foreground"
                       : "text-muted-foreground hover:bg-surface-hover hover:text-foreground"
@@ -198,11 +191,11 @@ export function SkillsSection({ data }: SkillsSectionProps) {
           </div>
 
           <p className="font-mono text-xs text-muted-foreground">
-            Hover or focus any chip to see project usage
+            Hover or focus any skill for project usage
           </p>
         </div>
 
-        {/* Asymmetric Bento Grid */}
+        {/* Category Grid */}
         <div
           id="skills-tabpanel"
           role="tabpanel"
@@ -221,24 +214,24 @@ export function SkillsSection({ data }: SkillsSectionProps) {
                 layout={!prefersReduced}
                 initial={false}
                 transition={{
-                  duration: prefersReduced ? 0 : MOTION_DURATION.fast,
+                  duration: prefersReduced ? 0 : MOTION_DURATION.normal,
                   ease: MOTION_EASE,
                 }}
                 className={getBentoSpanClasses(category.id, isFilteredSingle)}
               >
                 <SpotlightCard className="h-full overflow-visible p-6">
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex size-8 items-center justify-center rounded-sm border border-border bg-surface-elevated text-accent-text">
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex size-8 items-center justify-center rounded-sm border border-border bg-surface-elevated text-muted-foreground">
                         <Icon name={category.icon} size={16} />
                       </span>
-                      <h3 className="text-base font-semibold text-card-foreground">
+                      <h3 className="text-base font-medium text-card-foreground">
                         {category.label}
                       </h3>
                     </div>
-                    <Badge variant="outline" className="font-mono text-[11px]">
+                    <span className="font-mono text-xs text-muted-foreground tabular-nums">
                       {categorySkills.length}
-                    </Badge>
+                    </span>
                   </div>
 
                   <ul
@@ -259,9 +252,9 @@ export function SkillsSection({ data }: SkillsSectionProps) {
         {data.learningSkills.length > 0 ? (
           <div
             aria-label="Currently learning"
-            className="mt-6 flex flex-col gap-3 rounded-lg border border-dashed border-border-strong bg-surface-elevated/55 p-5 sm:flex-row sm:items-center sm:justify-between"
+            className="mt-6 flex flex-col gap-4 rounded-lg border border-dashed border-border-strong bg-surface-elevated/50 p-6 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <span
                 aria-hidden="true"
                 className="size-2 rounded-full bg-accent"
@@ -275,11 +268,11 @@ export function SkillsSection({ data }: SkillsSectionProps) {
               {data.learningSkills.map((item) => (
                 <li
                   key={item.name}
-                  className="group inline-flex items-center gap-2 rounded-sm border border-border bg-card px-3 py-1.5 text-sm text-foreground shadow-card"
+                  className="inline-flex items-center gap-2 rounded-sm border border-border bg-card px-3 py-1.5 text-sm text-foreground"
                 >
                   <Icon
                     name={item.icon}
-                    size={15}
+                    size={16}
                     className="text-muted-foreground"
                   />
                   <span>{item.name}</span>
@@ -288,9 +281,6 @@ export function SkillsSection({ data }: SkillsSectionProps) {
             </ul>
           </div>
         ) : null}
-
-        {/* Tools & DevOps pure CSS marquee (static grid under reduced motion & mobile) */}
-        <TechMarquee skills={devopsSkills} />
       </div>
     </section>
   );
